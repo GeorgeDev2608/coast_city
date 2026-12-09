@@ -1,0 +1,288 @@
+/* ==========================================================
+   Coast City Computers - Master Stylesheet
+   Linked from every page: <link rel="stylesheet" href="ccc_styles.css">
+   ========================================================== */
+
+/* ---------- 1. Design tokens (change colors/fonts here) ---------- */
+:root {
+	--color-primary: #0f766e;
+	--color-primary-dark: #134e4a;
+	--color-accent: #f59e0b;
+	--color-bg: #f1f6f6;
+	--color-surface: #ffffff;
+	--color-text: #1f2937;
+	--color-muted: #5b6770;
+	--color-border: #d5e1e1;
+
+	--font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--font-heading: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+
+	--radius: 10px;
+	--shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+	--max-width: 1000px;
+}
+
+/* ---------- 2. Base / reset ---------- */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	font-family: var(--font-body);
+	font-size: 1.05rem;
+	line-height: 1.65;
+	color: var(--color-text);
+	background-color: var(--color-bg);
+	/* Footer stays at the bottom even on short pages */
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+	display: block;
+}
+
+a {
+	color: var(--color-primary);
+}
+
+a:hover {
+	color: var(--color-primary-dark);
+}
+
+/* ---------- 3. Typography ---------- */
+h1, h2, h3 {
+	font-family: var(--font-heading);
+	line-height: 1.2;
+	margin: 0 0 0.5em;
+}
+
+h1 { font-size: clamp(1.5rem, 4vw, 2rem); }
+h2 { font-size: clamp(1.6rem, 5vw, 2.3rem); color: var(--color-primary-dark); }
+h3 { font-size: 1.05rem; }
+
+p {
+	margin: 0 0 1.1em;
+	max-width: 70ch; /* keeps line length comfortable to read */
+}
+
+/* ---------- 4. Layout helpers ---------- */
+.container {
+	width: 100%;
+	max-width: var(--max-width);
+	margin: 0 auto;
+	padding: 0 1.25rem;
+}
+
+main.container {
+	flex: 1;            /* pushes footer to the bottom */
+	padding-top: 2rem;
+	padding-bottom: 2.5rem;
+}
+
+/* ---------- 5. Header + navigation (ccc_header.php) ---------- */
+.site-header {
+	background-color: var(--color-primary-dark);
+	color: #fff;
+	border-bottom: 4px solid var(--color-accent);
+}
+
+.site-header .container {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem 1.5rem;
+	padding-top: 1rem;
+	padding-bottom: 1rem;
+}
+
+.site-header h1 {
+	margin: 0;
+	color: #fff;
+}
+
+.header-phone {
+	margin: 0;
+	font-size: 0.95rem;
+	font-weight: 600;
+	color: #fde9b8;
+}
+
+.site-nav {
+	flex-basis: 100%;   /* nav gets its own row under the brand */
+}
+
+.site-nav ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.site-nav a {
+	display: block;
+	padding: 0.5rem 1rem;
+	border-radius: 999px;
+	color: #fff;
+	text-decoration: none;
+	font-weight: 600;
+	transition: background-color 0.2s;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+	background-color: rgba(255, 255, 255, 0.18);
+}
+
+.site-nav a.active {
+	background-color: var(--color-accent);
+	color: #1f2937;
+}
+
+/* ---------- 6. Footer (ccc_footer.php) ---------- */
+.site-footer {
+	background-color: var(--color-primary-dark);
+	color: #d7eceb;
+	font-size: 0.9rem;
+}
+
+.site-footer .container {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 0.25rem 1rem;
+	padding-top: 1rem;
+	padding-bottom: 1rem;
+}
+
+.site-footer p {
+	margin: 0;
+	max-width: none;
+}
+
+/* ---------- 7. Home page: sale items ---------- */
+.product-list {
+	list-style: none;
+	margin: 1.5rem 0 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 1rem;
+}
+
+.product-list li {
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-top: 4px solid var(--color-primary);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+	padding: 1.1rem 1.25rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.4rem;
+}
+
+.product-list strong {
+	font-family: var(--font-heading);
+	font-size: 1.4rem;
+	color: var(--color-primary);
+}
+
+/* ---------- 8. About page ---------- */
+.about-image {
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+	margin-bottom: 1.5rem;
+}
+
+/* ---------- 9. Contact page: form ---------- */
+.contact-form {
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+	padding: 1.5rem;
+	max-width: 480px;
+}
+
+.contact-form label {
+	display: block;
+	font-weight: 600;
+	margin-bottom: 0.3rem;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"] {
+	width: 100%;
+	padding: 0.65rem 0.8rem;
+	margin-bottom: 1.1rem;
+	font: inherit;
+	border: 1px solid var(--color-border);
+	border-radius: 6px;
+}
+
+.contact-form input:focus {
+	outline: 3px solid rgba(15, 118, 110, 0.35);
+	border-color: var(--color-primary);
+}
+
+.contact-form input[type="submit"] {
+	font: inherit;
+	font-weight: 700;
+	padding: 0.7rem 1.5rem;
+	border: 0;
+	border-radius: 6px;
+	background-color: var(--color-primary);
+	color: #fff;
+	cursor: pointer;
+	transition: background-color 0.2s;
+}
+
+.contact-form input[type="submit"]:hover {
+	background-color: var(--color-primary-dark);
+}
+
+/* ---------- 10. Responsive tweaks ---------- */
+@media (max-width: 600px) {
+	body {
+		font-size: 1rem;
+	}
+
+	.site-header .container,
+	.site-footer .container {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	/* Stack nav links full-width on phones */
+	.site-nav ul {
+		flex-direction: column;
+	}
+
+	.site-nav a {
+		border-radius: var(--radius);
+	}
+}
+
+@media (min-width: 800px) {
+	/* About page: image beside text on wide screens */
+	.about-layout {
+		display: grid;
+		grid-template-columns: 380px 1fr;
+		gap: 2rem;
+		align-items: start;
+	}
+
+	.about-layout .about-image {
+		margin-bottom: 0;
+	}
+}
